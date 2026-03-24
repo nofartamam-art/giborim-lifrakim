@@ -149,6 +149,93 @@
     .tetris-flash {
       animation: tetrisflash 0.5s ease-in-out;
     }
+
+    /* ── MOBILE RESPONSIVE ── */
+
+    /* Hide mobile-only elements on desktop */
+    #mobile-stats     { display: none; }
+    #touch-controls   { display: none; }
+    #mobile-game-btns { display: none; }
+
+    /* Wrapper centers the (possibly scaled) game container */
+    #game-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Scale support — --board-scale is set by JS; defaults to 1 */
+    #game-container {
+      transform: scale(var(--board-scale, 1));
+      transform-origin: top center;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 8px; }
+
+      #side-panel { display: none; }
+
+      #mobile-stats {
+        display: flex;
+        gap: 24px;
+        padding: 8px 16px;
+        color: #ffd700;
+        font-family: 'Courier New', monospace;
+      }
+
+      .stat-label {
+        display: block;
+        font-size: 0.6rem;
+        color: #f5a623;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      #touch-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .touch-row {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .touch-btn {
+        width: 70px;
+        height: 60px;
+        background: #2d1500;
+        color: #ffd700;
+        border: 1px solid #f5a623;
+        font-size: 1.4rem;
+        font-family: 'Courier New', monospace;
+        cursor: pointer;
+        border-radius: 4px;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      .touch-btn:active { background: #3d2000; }
+
+      .wide-btn { width: 150px; font-size: 1rem; }
+
+      #mobile-game-btns {
+        display: flex;
+        gap: 8px;
+        padding: 0 12px 12px;
+        width: 100%;
+        max-width: 320px;
+      }
+
+      #mobile-game-btns .game-btn { flex: 1; }
+
+      #controls-hint { display: none; }
+    }
   </style>
 </head>
 <body>
