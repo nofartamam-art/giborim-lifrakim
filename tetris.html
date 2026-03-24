@@ -616,6 +616,84 @@
 
       state.animFrame = requestAnimationFrame(gameLoop);
     }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+
+    function triggerGameOver() {
+      state.status = 'gameover';
+      cancelAnimationFrame(state.animFrame);
+
+      // Animate rows collapsing top to bottom
+      let row = 0;
+      function collapseRow() {
+        if (row >= ROWS) {
+          showOverlay('GAME OVER', 'Press START to play again');
+          document.getElementById('start-btn').disabled = false;
+          document.getElementById('pause-btn').disabled = true;
+          return;
+        }
+        state.board[row] = Array(COLS).fill('#3d2000');
+        render();
+        row++;
+        setTimeout(collapseRow, 40);
+      }
+      collapseRow();
+    }
+
+    function showOverlay(title, msg) {
+      document.getElementById('overlay-title').textContent = title;
+      document.getElementById('overlay-msg').textContent = msg;
+      document.getElementById('overlay').classList.add('visible');
+    }
+
+    function hideOverlay() {
+      document.getElementById('overlay').classList.remove('visible');
+    }
+
+    function startGame() {
+      hideOverlay();
+      resetBoard();
+      state.score = 0;
+      state.level = 1;
+      state.lines = 0;
+      state.highScore = parseInt(localStorage.getItem('tetris-highscore') || '0');
+      state.nextPieceKey = randomPieceKey();
+      state.status = 'playing';
+      state.lastTick = 0;
+
+      document.getElementById('start-btn').disabled = true;
+      document.getElementById('pause-btn').disabled = false;
+
+      spawnPiece();
+      updateUI();
+      render();
+      state.animFrame = requestAnimationFrame(gameLoop);
+    }
+
+    function pauseGame() {
+      if (state.status === 'playing') {
+        state.status = 'paused';
+        cancelAnimationFrame(state.animFrame);
+        showOverlay('PAUSED', 'Press P or PAUSE to continue');
+        document.getElementById('pause-btn').textContent = 'RESUME';
+      } else if (state.status === 'paused') {
+        state.status = 'playing';
+        hideOverlay();
+        document.getElementById('pause-btn').textContent = 'PAUSE';
+        state.lastTick = performance.now();
+        state.animFrame = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    // Initialize high score display on load
+    window.addEventListener('load', () => {
+      state.highScore = parseInt(localStorage.getItem('tetris-highscore') || '0');
+      updateUI();
+      drawBoard();
+      drawNextPiece();
+    });
   </script>
 </body>
 </html>
