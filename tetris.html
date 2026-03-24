@@ -548,6 +548,74 @@
       }
       drawNextPiece();
     }
+
+    // ============================================================
+    // INPUT HANDLER
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+      if (state.status !== 'playing') {
+        if (e.code === 'KeyP') pauseGame();
+        return;
+      }
+      switch (e.code) {
+        case 'ArrowLeft':
+          e.preventDefault();
+          movePiece(-1, 0);
+          render();
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          movePiece(1, 0);
+          render();
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          if (!movePiece(0, 1)) {
+            lockPiece();
+            clearLines();
+            spawnPiece();
+            updateUI();
+          }
+          render();
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          rotatePiece();
+          render();
+          break;
+        case 'Space':
+          e.preventDefault();
+          hardDrop();
+          render();
+          break;
+        case 'KeyP':
+          pauseGame();
+          break;
+      }
+    });
+
+    // ============================================================
+    // GAME LOOP
+    // ============================================================
+    function gameLoop(timestamp) {
+      if (state.status !== 'playing') return;
+
+      const interval = BASE_INTERVAL * Math.pow(LEVEL_SPEED, state.level - 1);
+
+      if (timestamp - state.lastTick >= interval) {
+        state.lastTick = timestamp;
+        // Gravity: try to move piece down
+        if (!movePiece(0, 1)) {
+          lockPiece();
+          clearLines();
+          spawnPiece();
+          updateUI();
+        }
+        render();
+      }
+
+      state.animFrame = requestAnimationFrame(gameLoop);
+    }
   </script>
 </body>
 </html>
