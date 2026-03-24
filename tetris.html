@@ -357,6 +357,76 @@
         }
       }
     }
+
+    // ============================================================
+    // PIECE LOGIC
+    // ============================================================
+
+    function spawnPiece() {
+      const key = state.nextPieceKey || randomPieceKey();
+      state.nextPieceKey = randomPieceKey();
+      state.currentPiece = {
+        key,
+        rotation: 0,
+        x: 3,   // start near center
+        y: 0,
+      };
+      // Game over check: if spawn position is immediately invalid
+      if (!isValid(key, 0, 3, 0)) {
+        triggerGameOver();
+      }
+    }
+
+    // Attempt to move piece by (dx, dy). Returns true if moved.
+    function movePiece(dx, dy) {
+      const { key, rotation, x, y } = state.currentPiece;
+      if (isValid(key, rotation, x + dx, y + dy)) {
+        state.currentPiece.x += dx;
+        state.currentPiece.y += dy;
+        if (dy > 0) state.score += 1; // soft drop bonus
+        return true;
+      }
+      return false;
+    }
+
+    // Rotate clockwise. Try wall kicks if needed.
+    function rotatePiece() {
+      const { key, rotation, x, y } = state.currentPiece;
+      const newRot = (rotation + 1) % 4;
+      // Try rotation in place, then wall kicks
+      const kicks = [0, -1, 1, -2, 2];
+      for (const kick of kicks) {
+        if (isValid(key, newRot, x + kick, y)) {
+          state.currentPiece.rotation = newRot;
+          state.currentPiece.x += kick;
+          return;
+        }
+      }
+      // Can't rotate
+    }
+
+    // Drop piece instantly to lowest valid position
+    function hardDrop() {
+      const { key, rotation, x } = state.currentPiece;
+      let dropY = state.currentPiece.y;
+      while (isValid(key, rotation, x, dropY + 1)) {
+        dropY++;
+        state.score += 2; // hard drop bonus per cell
+      }
+      state.currentPiece.y = dropY;
+      lockPiece();
+      clearLines();
+      spawnPiece();
+      updateUI();
+    }
+
+    // Returns the Y coordinate where the current piece would land
+    function ghostY() {
+      const { key, rotation, x, y } = state.currentPiece;
+      let gy = y;
+      while (isValid(key, rotation, x, gy + 1)) gy++;
+      return gy;
+    }
   </script>
 </body>
 </html>
