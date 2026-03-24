@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris — מלך האריות</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #1a0a00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #ffd700;
+    }
+
+    h1 {
+      color: #f5a623;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+      text-shadow: 0 0 20px #f5a623aa;
+    }
+
+    #game-container {
+      display: flex;
+      gap: 0;
+      border: 2px solid #f5a623;
+      box-shadow: 0 0 30px #f5a62355;
+    }
+
+    #board-canvas {
+      display: block;
+      background: #2d1500;
+    }
+
+    #side-panel {
+      width: 150px;
+      background: #1a0a00;
+      border-left: 2px solid #f5a623;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-label {
+      font-size: 0.65rem;
+      color: #f5a623;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .panel-value {
+      font-size: 1.4rem;
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f5a62355;
+    }
+
+    #next-canvas {
+      display: block;
+      background: #2d1500;
+      border: 1px solid #f5a62333;
+    }
+
+    .game-btn {
+      width: 100%;
+      padding: 8px 0;
+      background: #2d1500;
+      color: #ffd700;
+      border: 1px solid #f5a623;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .game-btn:hover {
+      background: #3d2000;
+    }
+
+    #controls-hint {
+      font-size: 0.6rem;
+      color: #f5a62388;
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #00000099;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    #overlay.visible {
+      display: flex;
+    }
+
+    #overlay h2 {
+      color: #f5a623;
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      text-shadow: 0 0 30px #f5a623;
+    }
+
+    #overlay p {
+      color: #ffd700;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>♦ TETRIS — מלך האריות ♦</h1>
+
+  <div id="game-container">
+    <canvas id="board-canvas" width="300" height="600"></canvas>
+
+    <div id="side-panel">
+      <div>
+        <div class="panel-label">Next</div>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+      </div>
+
+      <hr class="divider">
+
+      <div>
+        <div class="panel-label">Score</div>
+        <div class="panel-value" id="score-display">0</div>
+      </div>
+
+      <div>
+        <div class="panel-label">Level</div>
+        <div class="panel-value" id="level-display">1</div>
+      </div>
+
+      <div>
+        <div class="panel-label">Lines</div>
+        <div class="panel-value" id="lines-display">0</div>
+      </div>
+
+      <hr class="divider">
+
+      <div>
+        <div class="panel-label">Best</div>
+        <div class="panel-value" id="highscore-display">0</div>
+      </div>
+
+      <hr class="divider">
+
+      <button class="game-btn" id="start-btn" onclick="startGame()">START</button>
+      <button class="game-btn" id="pause-btn" onclick="pauseGame()" disabled>PAUSE</button>
+    </div>
+  </div>
+
+  <div id="controls-hint">
+    ← → move &nbsp; ↑ rotate<br>
+    ↓ soft drop &nbsp; SPC hard drop<br>
+    P pause
+  </div>
+
+  <div id="overlay">
+    <h2 id="overlay-title">GAME OVER</h2>
+    <p id="overlay-msg">Press START to play again</p>
+  </div>
+
+  <script>
+    // ==== CODE SECTIONS WILL BE ADDED IN FOLLOWING TASKS ====
+  </script>
+</body>
+</html>
