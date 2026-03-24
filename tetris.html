@@ -344,7 +344,7 @@
       const color = PIECES[key].color;
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-          if (matrix[r][c]) {
+          if (matrix[r][c] && y + r >= 0) {
             state.board[y + r][x + c] = color;
           }
         }
@@ -403,16 +403,18 @@
       // Game over check: if spawn position is immediately invalid
       if (!isValid(key, 0, 3, 0)) {
         triggerGameOver();
+      } else {
+        state.lastTick = performance.now(); // reset timer so new piece gets a full interval
       }
     }
 
     // Attempt to move piece by (dx, dy). Returns true if moved.
-    function movePiece(dx, dy) {
+    function movePiece(dx, dy, isSoftDrop = false) {
       const { key, rotation, x, y } = state.currentPiece;
       if (isValid(key, rotation, x + dx, y + dy)) {
         state.currentPiece.x += dx;
         state.currentPiece.y += dy;
-        if (dy > 0) state.score += 1; // soft drop bonus
+        if (dy > 0 && isSoftDrop) state.score += 1; // soft drop bonus (player-initiated only)
         return true;
       }
       return false;
@@ -599,7 +601,7 @@
           break;
         case 'ArrowDown':
           e.preventDefault();
-          if (!movePiece(0, 1)) {
+          if (!movePiece(0, 1, true)) {
             lockPiece();
             clearLines();
             spawnPiece();
