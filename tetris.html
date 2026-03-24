@@ -824,6 +824,8 @@
           showOverlay('GAME OVER', 'Press START to play again');
           document.getElementById('start-btn').disabled = false;
           document.getElementById('pause-btn').disabled = true;
+          const mpb = document.getElementById('mobile-pause-btn');
+          if (mpb) mpb.disabled = true;
           return;
         }
         state.board[row] = Array(COLS).fill('#3d2000');
@@ -857,6 +859,9 @@
 
       document.getElementById('start-btn').disabled = true;
       document.getElementById('pause-btn').disabled = false;
+      document.getElementById('pause-btn').textContent = 'PAUSE';
+      const mpb = document.getElementById('mobile-pause-btn');
+      if (mpb) { mpb.disabled = false; mpb.textContent = 'PAUSE'; }
 
       spawnPiece();
       updateUI();
@@ -870,13 +875,44 @@
         cancelAnimationFrame(state.animFrame);
         showOverlay('PAUSED', 'Press P or PAUSE to continue');
         document.getElementById('pause-btn').textContent = 'RESUME';
+        const mpb = document.getElementById('mobile-pause-btn');
+        if (mpb) mpb.textContent = 'RESUME';
       } else if (state.status === 'paused') {
         state.status = 'playing';
         hideOverlay();
         document.getElementById('pause-btn').textContent = 'PAUSE';
+        const mpb2 = document.getElementById('mobile-pause-btn');
+        if (mpb2) mpb2.textContent = 'PAUSE';
         state.lastTick = performance.now();
         state.animFrame = requestAnimationFrame(gameLoop);
       }
+    }
+
+    // ── TOUCH CONTROLS ──
+    function bindTouchBtn(id, action) {
+      const btn = document.getElementById(id);
+      btn.addEventListener('touchstart', (e) => { e.preventDefault(); action(); }, { passive: false });
+      btn.addEventListener('mousedown',  (e) => { e.preventDefault(); action(); });
+    }
+
+    function setupTouchControls() {
+      bindTouchBtn('btn-left', () => {
+        if (state.status === 'playing') { movePiece(-1, 0); render(); }
+      });
+      bindTouchBtn('btn-right', () => {
+        if (state.status === 'playing') { movePiece(1, 0); render(); }
+      });
+      bindTouchBtn('btn-rotate', () => {
+        if (state.status === 'playing') { rotatePiece(); render(); }
+      });
+      bindTouchBtn('btn-down', () => {
+        if (state.status !== 'playing') return;
+        if (!movePiece(0, 1, true)) { lockPiece(); clearLines(); spawnPiece(); updateUI(); }
+        render();
+      });
+      bindTouchBtn('btn-drop', () => {
+        if (state.status === 'playing') { hardDrop(); render(); }
+      });
     }
 
     // ── MOBILE SCALING ──
@@ -891,6 +927,7 @@
     window.addEventListener('load', () => {
       state.highScore = parseInt(localStorage.getItem('tetris-highscore') || '0');
       updateScale();
+      setupTouchControls();
       updateUI();
       drawBoard();
       drawNextPiece();
