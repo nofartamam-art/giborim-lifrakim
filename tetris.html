@@ -726,6 +726,10 @@
       document.getElementById('level-display').textContent = state.level;
       document.getElementById('lines-display').textContent = state.lines;
       document.getElementById('highscore-display').textContent = state.highScore;
+      // Mobile stats bar
+      document.getElementById('m-score').textContent = state.score;
+      document.getElementById('m-level').textContent = state.level;
+      document.getElementById('m-lines').textContent = state.lines;
     }
 
     function render() {
@@ -875,9 +879,18 @@
       }
     }
 
+    // ── MOBILE SCALING ──
+    function updateScale() {
+      const available = window.innerWidth - 32;
+      const scale = Math.min(1, available / 300);
+      document.documentElement.style.setProperty('--board-scale', scale);
+    }
+    window.addEventListener('resize', updateScale);
+
     // Initialize high score display on load
     window.addEventListener('load', () => {
       state.highScore = parseInt(localStorage.getItem('tetris-highscore') || '0');
+      updateScale();
       updateUI();
       drawBoard();
       drawNextPiece();
