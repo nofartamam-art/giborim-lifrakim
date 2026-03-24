@@ -125,6 +125,22 @@
       color: #ffd700;
       font-size: 1rem;
     }
+
+    @keyframes levelup {
+      0%   { color: #ff6600; transform: scale(1.3); }
+      100% { color: #ffd700; transform: scale(1); }
+    }
+    .levelup {
+      animation: levelup 0.4s ease-out;
+    }
+
+    @keyframes tetrisflash {
+      0%, 100% { box-shadow: 0 0 30px #f5a62355; }
+      50%       { box-shadow: 0 0 60px #f5a623cc, 0 0 20px #f5a623; }
+    }
+    .tetris-flash {
+      animation: tetrisflash 0.5s ease-in-out;
+    }
   </style>
 </head>
 <body>
@@ -350,7 +366,20 @@
         state.score += SCORE_TABLE[cleared] * state.level;
         state.lines += cleared;
         const newLevel = Math.floor(state.lines / LINES_PER_LEVEL) + 1;
+        const oldLevel = state.level;
         state.level = newLevel;
+        if (newLevel > oldLevel) {
+          const el = document.getElementById('level-display');
+          el.classList.remove('levelup');
+          void el.offsetWidth;
+          el.classList.add('levelup');
+        }
+        if (cleared === 4) {
+          const container = document.getElementById('game-container');
+          container.classList.remove('tetris-flash');
+          void container.offsetWidth;
+          container.classList.add('tetris-flash');
+        }
         if (state.score > state.highScore) {
           state.highScore = state.score;
           localStorage.setItem('tetris-highscore', state.highScore);
