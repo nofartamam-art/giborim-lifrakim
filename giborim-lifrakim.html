@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>גיבורים לפרקים — שמונה פרקים לרמב״ם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f1e;--bg2:#141629;
+  --gold:#c9a84c;--gold-l:#e8c96b;
+  --txt:#e8e0d0;--txt-dim:#9a9080;
+  --card:rgba(255,255,255,0.06);--card-b:rgba(255,255,255,0.12);
+  --green:#4CAF50;--red:#F44336;--orange:#FF9800;
+}
+html,body{font-family:'Heebo','Arial Hebrew',Arial,sans-serif;background:var(--bg);color:var(--txt);direction:rtl;min-height:100vh;font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;padding:16px;min-height:100vh}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes correctFlash{0%{transform:scale(1)}50%{transform:scale(1.03);box-shadow:0 0 20px rgba(76,175,80,.4)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes popIn{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes correctPop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}40%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes correctFade{0%,60%{opacity:1}100%{opacity:0}}
+.correct-overlay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(76,175,80,.97);color:#fff;border-radius:24px;padding:28px 48px;text-align:center;z-index:500;pointer-events:none;animation:correctPop .4s cubic-bezier(.175,.885,.32,1.275) forwards,correctFade .35s ease-in 1.1s forwards;box-shadow:0 8px 40px rgba(76,175,80,.5)}
+.correct-overlay .co-icon{font-size:3.5rem;line-height:1}
+.correct-overlay .co-text{font-size:1.4rem;font-weight:900;margin-top:6px}
+.fade-in{animation:fadeIn .25s ease-out both}
+.card{background:var(--card);border:1px solid var(--card-b);border-radius:16px;padding:20px;margin-bottom:12px}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px 20px;font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;margin-bottom:10px;line-height:1.4}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0d0f1e}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{background:var(--card);border:1px solid var(--card-b);color:var(--txt)}
+.btn-secondary:hover{background:rgba(255,255,255,.1)}
+.btn-review{background:rgba(255,152,0,.18);border:1px solid var(--orange);color:var(--orange)}
+.btn-review:hover{background:rgba(255,152,0,.28)}
+.btn-danger{background:rgba(244,67,54,.15);border:1px solid rgba(244,67,54,.4);color:#ff8a80}
+.options{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.opt{background:var(--card);border:2px solid var(--card-b);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:.98rem;font-weight:500;color:var(--txt);cursor:pointer;text-align:right;direction:rtl;min-height:64px;transition:border-color .18s,background .18s;display:flex;align-items:center;gap:10px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,168,76,.08)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--green)!important;background:rgba(76,175,80,.14)!important;animation:correctFlash .4s ease-out}
+.opt.wrong{border-color:var(--red)!important;background:rgba(244,67,54,.14)!important;animation:wrongShake .4s ease-out}
+.opt-letter{font-weight:900;color:var(--gold);font-size:1.1rem;flex-shrink:0;min-width:18px}
+.pbar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:3px;transition:width .3s}
+.world-hdr{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.qcounter{font-size:.82rem;color:var(--txt-dim);margin-right:auto}
+.boss-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(232,201,107,.08));border:1px solid var(--gold);border-radius:8px;padding:4px 12px;font-size:.82rem;font-weight:700;color:var(--gold);margin-bottom:10px}
+.qtxt{font-size:1.12rem;font-weight:500;line-height:1.65;margin-bottom:4px}
+.expbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px;margin-top:14px;display:none}
+.expbox.show{display:block;animation:fadeIn .3s ease-out}
+.exp-lbl{font-size:.8rem;font-weight:700;color:var(--txt-dim);margin-bottom:6px;letter-spacing:.03em}
+.exp-txt{font-size:.93rem;line-height:1.75}
+.hint-box{background:rgba(255,152,0,.1);border:1px solid rgba(255,152,0,.3);border-radius:10px;padding:10px 14px;font-size:.9rem;color:#ffd180;margin-bottom:14px;line-height:1.55}
+.world-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:all .18s}
+.world-card.clickable{cursor:pointer}
+.world-card.clickable:hover{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.world-card.locked{opacity:.42;cursor:default}
+.world-card.completed{border-color:rgba(76,175,80,.35)}
+.world-card.active{border-color:var(--gold);box-shadow:0 0 18px rgba(201,168,76,.18)}
+.wc-sym{font-size:1.9rem;flex-shrink:0}
+.wc-body{flex:1;min-width:0}
+.wc-name{font-weight:700;font-size:1rem}
+.wc-ch{font-size:.78rem;color:var(--txt-dim)}
+.wc-score{font-size:.82rem;color:var(--green);font-weight:600;margin-top:2px}
+.wc-tag{font-size:1.3rem;flex-shrink:0}
+.rev-micro{font-size:.76rem;background:rgba(255,152,0,.14);border:1px solid rgba(255,152,0,.35);color:var(--orange);border-radius:6px;padding:3px 8px;cursor:pointer;margin-top:4px;display:inline-block;font-family:inherit;font-weight:600}
+.home-hero{text-align:center;padding:48px 16px 32px}
+.logo{font-size:3rem;margin-bottom:10px}
+.title-xl{font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:6px}
+.title-lg{font-size:1.5rem;font-weight:700}
+.txt-dim{color:var(--txt-dim);font-size:.9rem}
+.txt-gold{color:var(--gold)}
+.score-chip{display:inline-block;background:var(--card);border:1px solid var(--card-b);border-radius:12px;padding:12px 24px;margin:16px 0;text-align:center}
+.score-big{font-size:2.2rem;font-weight:900;color:var(--gold);display:block}
+.comp-hero{text-align:center;padding:20px 0 16px}
+.score-huge{font-size:3.5rem;font-weight:900;color:var(--gold);animation:popIn .4s ease-out both}
+.ach-badge{display:inline-block;background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(232,201,107,.08));border:1px solid var(--gold);border-radius:20px;padding:6px 18px;font-size:.95rem;font-weight:700;color:var(--gold);margin:8px 0}
+.wrong-notice{background:rgba(255,152,0,.09);border:1px solid rgba(255,152,0,.28);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:.93rem;color:#ffd180}
+.rev-bar{background:linear-gradient(135deg,#1a0a2e,#110520);border:1px solid rgba(255,152,0,.4);border-radius:12px;padding:10px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.rev-title{font-weight:700;font-size:.93rem;color:var(--orange)}
+.rev-ctr{font-size:.82rem;color:var(--txt-dim)}
+.victory-hero{text-align:center;padding:32px 16px 20px}
+.rank-em{font-size:3rem;margin-bottom:4px}
+.rank-lbl{font-size:1.4rem;font-weight:700;color:var(--gold);margin-bottom:4px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(28,28,48,.97);border:1px solid var(--gold);color:var(--txt);padding:10px 26px;border-radius:20px;font-size:.93rem;font-weight:600;z-index:1000;pointer-events:none;animation:fadeIn .3s ease-out}
+.divider{height:1px;background:var(--card-b);margin:14px 0}
+.s8{height:8px}.s16{height:16px}.s24{height:24px}
+.text-center{text-align:center}
+.intro-hero{text-align:center;padding:40px 16px 28px}
+.intro-sym{font-size:4rem;margin-bottom:12px}
+.intro-quote{font-size:1rem;color:var(--txt-dim);font-style:italic;line-height:1.7;margin-top:10px;padding:0 8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════ */
+const HEB = ['א','ב','ג','ד'];
+const STORAGE_KEY = 'heroGame_v1';
+
+const WORLDS = [
+{
+  name:'מפת הנפש', chapter:'פרק א׳ — חלקי הנפש', symbol:'🧠',
+  motivation:'לדעת מי אתה — זה הצעד הראשון לשנות את מי שתהיה',
+  ach:['פסיכולוג הנפש','חוקר הנפש','מתחיל לגלות'],
+  questions:[
+    {q:'לפי הרמב״ם, כמה נפשות יש לאדם?',
+     o:['שלוש נפשות נפרדות — טבעית, חיונית, נפשית','נפש אחת עם חלקים וכוחות שונים','נפש אחת ללא חלקים','חמש נפשות נפרדות'],
+     c:1, b:false,
+     exp:'הרמב״ם חולק על הרופאים שסברו שיש שלוש נפשות. לדידו הנפש אחת, אך לה חמישה כוחות. הדבר חשוב כי נפש אחת = אחריות אחת.',
+     hint:'💡 הרופאים שחשבו 3 נפשות — מה הבעיה המוסרית בתפיסה שלהם?'},
+    {q:'מהו "החלק הזן" בנפש האדם?',
+     o:['אחראי על הרגשות והמידות','אחראי על זיכרון ודמיון','אחראי על תהליכים פיזיולוגיים אוטומטיים כמו עיכול ונשימה','אחראי על המחשבה והתבונה'],
+     c:2, b:false,
+     exp:'החלק הזן פועל אוטומטית — אין לנו שליטה עליו. לכן גם לא ייתכנו מצוות ועבירות בחלק זה.',
+     hint:'💡 מה קורה לעיכול שלך בזמן שאתה ישן — האם אתה מחליט על כך?'},
+    {q:'מהו "שיתוף השם"?',
+     o:['שני אנשים חולקים אותו שם','אותה מילה מתארת דברים שונים לחלוטין במהותם','שיתוף פעולה בין חלקי הנפש','הנפש האנושית זהה לנפש בעלי החיים'],
+     c:1, b:false,
+     exp:'כשאומרים "ניזון" על אדם ועל חמור — המילה זהה אך המשמעות שונה לחלוטין. כך הבין הרמב״ם את ייחודיות נפש האדם.',
+     hint:'💡 שני דברים שנקראים אותו שם אך שונים לגמרי — כמו "בנק" כסף ו"בנק" נהר'},
+    {q:'למה הרמב״ם משווה את הצורך להכיר את הנפש לפני תיקון המידות?',
+     o:['לצורך בלמוד תורה לפני תפילה','לרופא שחייב להכיר את הגוף לפני שמרפא אותו','לבנאי שחייב להכיר את הקרקע לפני שבונה','לטבח שחייב להכיר מתכונים לפני הבישול'],
+     c:1, b:false,
+     exp:'משל הרופא הוא אחד המשלים המרכזיים בפרק א׳. כמו שרפואת הגוף דורשת הכרת הגוף, כך "רפואת הנפש" דורשת הכרת הנפש.',
+     hint:'💡 הרמב״ם מביא משל ממקצוע הריפוי'},
+    {q:'מהו "החלק השכלי" לפי הרמב״ם?',
+     o:['אחד מחמישה חלקים שווים','הכוח הפועל רק בשינה','צורת הנפש — המהות הייחודית לאדם','הכוח האחראי על הרגשות'],
+     c:2, b:false,
+     exp:'הרמב״ם אומר שהשכל הוא ה"צורה" של הנפש. מי שלא מממש את השכל שלו — אינו ממש מממש את המהות האנושית שלו.',
+     hint:'💡 חומר וצורה — מה נותן לדבר את המהות שלו?'},
+    {q:'מדוע חשובה אחדות הנפש לשאלת האחריות המוסרית?',
+     o:['כי אחדות נפש מאפשרת חיים ארוכים יותר','כי נפש אחת = לא ניתן "לזרוק" את האחריות על נפש אחרת','כי נפש אחת קל יותר לרפא','כי המדברים לא האמינו בנפש אחת'],
+     c:1, b:false,
+     exp:'אם לאדם שלוש נפשות נפרדות — הוא יכול לומר "הנפש הטבעית אשמה, לא אני". נפש אחת = אחריות מלאה של האדם.',
+     hint:'💡 אם לאדם 3 נפשות נפרדות — מי אחראי למעשה הרע?'},
+    {q:'"המדברים" (הכלאם) טענו שכל דבר שניתן לדמיין — יכול להתרחש. מה הייתה תגובת הרמב״ם לטענה זו?',
+     o:['הסכים עם המדברים לחלוטין','טען שרק נביאים יכולים לדמיין דברים אמיתיים','טען שיש דברים "נמנעים" — שלא יכולים להתרחש אפילו בכוח אלוהי','טען שהכל בידי שמיים ואין חוקי טבע'],
+     c:2, b:true,
+     exp:'הרמב״ם הבחין בין: מחויב (חייב להתקיים), אפשרי (יכול להיות או לא), נמנע (לא יכול להתרחש). האל קבע חוקי טבע בבריאה ואינו הופך אותם. לכן אדם לא יצמיח כנפיים — גם לא בנס. זהו ניצחון השכל על הדמיון הלא מוגבל.',
+     hint:'💡 הרמב״ם מחלק את המציאות ל-3 סוגים: חייב לקרות / יכול לקרות / לא יכול לקרות'}
+  ]
+},
+{
+  name:'מאזני המידות', chapter:'פרק ב׳ — מעלות ומגרעות', symbol:'⚖️',
+  motivation:'האיזון אינו חולשה — הוא ניצחון יומיומי',
+  ach:['בעל המאזניים','שוקל המידות','מחפש האיזון'],
+  questions:[
+    {q:'באילו חלקי הנפש מתקיימות מצוות ועבירות בעיקר?',
+     o:['בכל חמשת החלקים באופן שווה','רק בחלק השכלי','בחלק החש ובחלק השואף','בחלק המזין ובחלק המדמה'],
+     c:2, b:false,
+     exp:'החלק החש והשואף הם עיקר המרחב המוסרי — שם הבחירה ברורה. החלק המזין והמדמה פועלים אוטומטית — לכן אין בהם מצוות ועבירות.',
+     hint:'💡 על איזה חלק אי אפשר לצוות "אל תעכל עכשיו"?'},
+    {q:'מה ההבדל בין "מעלת אופי" ל"מעלה שכלית"?',
+     o:['אין הבדל — שתיהן שוות','מעלת אופי = בחלק השואף, מעלה שכלית = בחלק השכלי','מעלת אופי = מולדת, מעלה שכלית = נרכשת','מעלת אופי = חשובה יותר'],
+     c:1, b:false,
+     exp:'נדיבות היא דוגמה למעלת אופי (מקורה בחלק השואף). חריפות מחשבה היא דוגמה למעלה שכלית. שתיהן חשובות ושתיהן ניתנות לפיתוח.',
+     hint:'💡 נדיבות שייכת לאיזה חלק? חריפות מחשבה שייכת לאיזה?'},
+    {q:'מהי לפי הרמב״ם מגרעת אופי?',
+     o:['תכונה שקשה לרכוש','כל פעולה אסורה','תכונה לא מאוזנת — עודפת או חסרה','תכונה שנרכשה בילדות'],
+     c:2, b:false,
+     exp:'קמצנות = חיסור. בזבזנות = עודף. שתיהן מגרעות. הנדיבות — האמצע — היא המעלה.',
+     hint:'💡 קמצנות ובזבזנות — שתיהן בעיה. מה נמצא ביניהן?'},
+    {q:'מדוע על החלק המזין לא שייכים מצוות ועבירות?',
+     o:['כי הוא לא חשוב מספיק','כי הוא פועל ללא שליטת הרצון — אוטומטית','כי הוא קיים גם אצל בעלי חיים','כי הרמב״ם לא מנה אותו בחלקי הנפש'],
+     c:1, b:false,
+     exp:'אי אפשר לצוות על האדם לעכל או לנשום — הגוף עושה זאת בלעדיו. לכן לחלק הזן אין ממד מוסרי.',
+     hint:'💡 האם אתה בוחר לנשום כל נשימה?'},
+    {q:'מה ה"התלבטות" של הרמב״ם לגבי החלק השכלי?',
+     o:['האם הוא קיים בכלל','האם הוא קיים רק אצל חכמים','האם יש בחירה בחלק השכלי ולכן האם יש בו מעלות ומגרעות','האם הוא חזק יותר מהחלק השואף'],
+     c:2, b:false,
+     exp:'יש ממד של "טבע" בשכל (יש מי שנולד עם תפיסה מהירה), אך יש גם אחריות — להפעיל את השכל לעומק ולחפש אמת.',
+     hint:'💡 יש מי שנולד עם תפיסה מהירה — האם הוא בחר בכך?'},
+    {q:'איזו דוגמה היא מגרעת שכלית?',
+     o:['קמצנות','גאווה','פחדנות','איטיות תפיסה'],
+     c:3, b:false,
+     exp:'פחדנות, קמצנות, גאווה — כולן מגרעות אופי (בחלק השואף). איטיות תפיסה היא מגרעה שכלית (בחלק השכלי).',
+     hint:'💡 פחדנות = מגרעת אופי. איטיות תפיסה = מגרעת...?'},
+    {q:'לפי הרמב״ם, מדוע חשוב שהנפש תהיה מאוזנת — ולא רק שהמעשים יהיו טובים?',
+     o:['כי מעשים טובים ללא תכונות מאוזנות הם אסורים','כי תכונות מאוזנות מייצרות מעשים טובים באופן טבעי ומתמיד, ולא רק מדי פעם','כי הרמב״ם מתנגד למעשים בלי כוונה','כי מצוות התורה דורשות תכונות מסוימות'],
+     c:1, b:true,
+     exp:'ההבדל בין "לעשות טוב" ל"להיות טוב". אדם שמידותיו מאוזנות יעשה טוב גם ללא מאמץ, גם כשאף אחד לא מסתכל, גם כשזה קשה. זו המטרה — לא רק מעשים טובים, אלא אופי טוב.',
+     hint:'💡 מה ההבדל בין "לעשות טוב פעם אחת" לבין "להיות אדם טוב"?'}
+  ]
+},
+{
+  name:'בית הריפוי', chapter:'פרק ג׳ — מחלות הנפש', symbol:'🏥',
+  motivation:'מי שמכיר את מחלתו — כבר בחצי הדרך להחלמה',
+  ach:['הרופא הגדול','המרפא','מתמחה'],
+  questions:[
+    {q:'מהי "מחלת נפש" לפי הרמב״ם?',
+     o:['מחלה פסיכיאטרית הדורשת טיפול תרופתי','כאשר חושבים שדברים רעים הם טובים ודברים טובים הם רעים','עצבות ודיכאון','חוסר שכל ובורות'],
+     c:1, b:false,
+     exp:'כמו שחולה גוף מבולבל בין טעמים (המר נראה מתוק) — חולה נפש מבולבל בין טוב ורע: הרע נראה לו טוב, והטוב נראה לו רע.',
+     hint:'💡 כמו שמחלת גוף = הגוף לא פועל כהלכה, מחלת נפש = ?'},
+    {q:'מה הסימן המובהק למחלת נפש לפי הרמב״ם?',
+     o:['בכי וצער','בידוד חברתי','מעשים רעים נראים לו כטובים','חוסר יכולת לעבוד'],
+     c:2, b:false,
+     exp:'כמו שחולה גוף "מבולבל" בין טעמים (המר נראה מתוק), כך חולה נפש מבולבל בין טוב ורע. זה הסימן: הוא לא מרגיש שהוא עושה רע.',
+     hint:'💡 חולה גוף מבולבל בין טעמים — חולה נפש מבולבל בין...'},
+    {q:'מי הם "רופאי הנפשות" לפי הרמב״ם?',
+     o:['רופאים ופסיכולוגים','ההורים','החכמים','הנביאים בלבד'],
+     c:2, b:false,
+     exp:'כמו שאדם חולה גוף הולך לרופא, אדם חולה נפש צריך לפנות לחכמים. הם מאבחנים ומציעים דרכי ריפוי.',
+     hint:'💡 כמו שחולה גוף הולך לרופא — חולה נפש הולך ל...'},
+    {q:'איזה סוג של חולה נפש הוא הקשה ביותר לריפוי?',
+     o:['מי שמרגיש במחלתו ומטפל בה','מי שמרגיש במחלתו אך לא מטפל','מי שאינו מרגיש כלל שהוא חולה','מי שחלה בגיל צעיר'],
+     c:2, b:false,
+     exp:'"דרך רשעים כאפלה — לא ידעו במה ייכשלו". מי שלא מודע למחלתו — לא יפנה לטיפול. זו הסכנה הגדולה ביותר.',
+     hint:'💡 "דרך רשעים כאפלה — לא ידעו במה ייכשלו"'},
+    {q:'מה גורם למחלת הנפש לפי פרק ג׳?',
+     o:['גנטיקה וירושה ביולוגית','תאוות ודמיון שווא (החלק המדמה) הגוברים על השכל','חברה רעה','חוסר ידע'],
+     c:1, b:false,
+     exp:'כשתאוות או דמיון שווא (החלק המדמה) גוברים על שיקול הדעת — הנפש חולה. הריפוי הוא החזרת האיזון.',
+     hint:'💡 איזה חלק אחראי על תאוות? איזה על דמיון שווא?'},
+    {q:'מה קורה לאדם שמודע למחלת נפשו אך בוחר לא לטפל בה?',
+     o:['הרמב״ם אינו מתייחס למקרה זה','הוא מסוגל לרפא את עצמו לבד','הוא עדיין יכול להגיע לנבואה','גורלו כגורל מי שאינו מטפל במחלת גוף — מוות'],
+     c:3, b:true,
+     exp:'הרמב״ם מצטט: "יש דרך ישרה לפני איש, ואחריתה דרכי מוות". מי שרואה את הבעיה ולא פועל — תוצאתו חמורה לא פחות.',
+     hint:'💡 "יש דרך ישרה לפני איש, ואחריתה דרכי מוות"'}
+  ]
+},
+{
+  name:'שביל האמצע', chapter:'פרק ד׳ — ריפוי הנפש', symbol:'🌿',
+  motivation:'הדרך הנכונה לא תמיד ניכרת מיד — אך היא תמיד קיימת',
+  ach:['הולך בדרך האמצע','מוצא את השביל','מחפש הדרך'],
+  questions:[
+    {q:'מהו "מעשה טוב" לפי הרמב״ם?',
+     o:['כל מעשה שמסייע לאחרים','מעשה מאוזן — בין שני קצוות רעים','מעשה שנעשה מתוך כוונה','מעשה שמותר על פי ההלכה'],
+     c:1, b:false,
+     exp:'"דרך האמצע" — הטוב הוא האמצע. נדיבות היא האמצע בין קמצנות ובזבזנות. אומץ הוא האמצע בין פחדנות לפזיזות.',
+     hint:'💡 מה נמצא בדיוק בין שני קצוות?'},
+    {q:'כיצד מרפאים תכונה קיצונית לפי הרמב״ם?',
+     o:['בלימוד תורה בלבד','בנסיעה למקום חדש','בהתנהגות קיצונית בכיוון ההפוך עד שמגיעים לאמצע','בפרישה מהחברה'],
+     c:2, b:false,
+     exp:'אם אדם קמצן — יתנהג תקופה כבזבזן, עד שמגיע לאמצע. זה לא אידיאל — זו שיטת הריפוי. המטרה היא להגיע לאמצע.',
+     hint:'💡 כדי לחזור למרכז, לאן צריך ללכת תחילה?'},
+    {q:'מה עמדת הרמב״ם על סגפנות וצום כבד מתמיד?',
+     o:['בעד — הוא דרך לקדושה','נגד — זה קיצוני ומיותר, ועלול להזיק','תלוי באדם ובמצב','מומלץ פעם בשנה'],
+     c:1, b:false,
+     exp:'הרמב״ם מאמין ב"ביקורת הסגפנות" — הסיגוף הקבוע הוא קיצוני כמו הפרזה בהנאות. שניהם רחוקים מדרך האמצע.',
+     hint:'💡 מה ההבדל בין צום יום אחד לצום קבוע לכל החיים?'},
+    {q:'מה תפקיד המצוות לפי פרק ד׳?',
+     o:['עונש על עבירות','להביא את האדם לדרך האמצע ולאזן את מידותיו','להפריד בין יהודים לגויים','לתגמל על מעשים טובים'],
+     c:1, b:false,
+     exp:'מצוות התורה הן למעשה "מרשמי ריפוי" לנפש. הן מכוונות את האדם לאמצע ומרחיקות אותו מקיצוניות.',
+     hint:'💡 המצוות הן לא רשימת עונשים — אלא כלי ל...'},
+    {q:'מהי "תכונת קצה רצויה"?',
+     o:['תכונה קיצונית שמותרת בנסיבות מיוחדות','תכונה שרק נביאים צריכים','תכונה שהרמב״ם מתנגד לה לחלוטין','תכונה הנדרשת לריפוי'],
+     c:0, b:false,
+     exp:'הרמב״ם אומר שלפעמים יש מקום לקצה — למשל, גאווה קלה כנגד השפלה קיצונית. זה חריג לכלל דרך האמצע.',
+     hint:'💡 האם ה"אמצע" הוא תמיד בדיוק האמצע?'},
+    {q:'"השלמות כמשימה מתמדת" — כיצד הרמב״ם מתייחס לשאלה אם ניתן לשנות את האופי?',
+     o:['האופי נקבע בלידה ואינו ניתן לשינוי','האופי ניתן לשינוי מלא ומיידי בזכות הרצון','האופי ניתן לשינוי בהדרגה דרך הרגלים חוזרים ועקביים','רק ילדים יכולים לשנות את אופיים'],
+     c:2, b:true,
+     exp:'אדם נולד "לוח חלק" (פרק ח׳), אך הרגלים חוצבים תכונות. שינוי אפשרי — אך דורש זמן, עקביות, ועבודה על ההרגלים. זו התפיסה הפדגוגית של הרמב״ם: גדולת האדם היא ביכולתו להתגבר על טבעו.',
+     hint:'💡 אדם נולד לוח חלק — אז מה קובע את אופיו בסוף?'}
+  ]
+},
+{
+  name:'הר התכלית', chapter:'פרק ה׳ — הפניית כוחות הנפש לתכלית', symbol:'⛰️',
+  motivation:'כל מעשה קטן יכול להיות צעד לעבר גדולה',
+  ach:['מגיע לפסגה','מטפס להר','מתחיל המסע'],
+  questions:[
+    {q:'מהי "התכלית" העליונה של האדם לפי פרק ה׳?',
+     o:['לחיות חיים ארוכים ובריאים','להצליח מקצועית ולהתפרנס בכבוד','לדעת את האל','לקיים את כל המצוות'],
+     c:2, b:false,
+     exp:'ידיעת האל — "להשיג את אלוהים" — היא התכלית הרמב״מית. כל שאר הדברים הם אמצעים.',
+     hint:'💡 ארבעת מיני השלמות: רכוש / גוף / מידות / שכל — מה הגבוה?'},
+    {q:'מה תפקיד הבריאות לפי פרק ה׳?',
+     o:['מטרה בפני עצמה','אמצעי כדי לאזן את הגוף והנפש, להגיע למעלות שכליות ולידיעת האל','חובה דתית','תנאי לנבואה אך לא אמצעי'],
+     c:1, b:false,
+     exp:'בריאות הגוף היא אמצעי: היא מאפשרת איזון הנפש, שמאפשר מעלות שכליות, שמאפשרות ידיעת האל — התכלית העליונה.',
+     hint:'💡 לשם מה אתה ישן? לשם מה אתה בריא?'},
+    {q:'מה עמדת הרמב״ם על "בכל דרכיך דעהו"?',
+     o:['לקרוא תפילה לפני כל פעולה','לבחון כל מעשה ומעשה — האם הוא מקדם את האדם לתכלית','לעסוק בפילוסופיה בלבד ולא בדברים אחרים','להקדיש יום בשבוע לעיון פילוסופי'],
+     c:1, b:false,
+     exp:'"בכל דרכיך" = כל תחומי החיים: אוכל, שינה, עסקים, חברות — הכל נבחן לפי: האם זה מקדם אותי לידיעת האל?',
+     hint:'💡 "בכל דרכיך" — כמה מהדרכים צריכות להיבחן?'},
+    {q:'ארבעת מיני השלמות לפי מורה נבוכים מסודרים מהנחות לגבוהה. מה השלמות הגבוהה ביותר?',
+     o:['שלמות הגוף','שלמות הרכוש','שלמות המידות','שלמות השכל — ידיעת האל'],
+     c:3, b:false,
+     exp:'סדר השלמות: רכוש → גוף → מידות → שכל. ידיעת האל דרך השכל היא הגבוהה ביותר ותכלית חיי האדם.',
+     hint:'💡 מה הסדר מהנמוך לגבוה: רכוש, גוף, מידות, שכל?'},
+    {q:'מהי "דרגת הנביא" לפי פרק ה׳?',
+     o:['אדם שקיבל נבואה מאת האל ישירות','אדם שמכוון את כל מעשיו לתכלית ומגיע לדרגת ידיעה עליונה','אדם שקיים את כל המצוות','אדם שאין לו שום תאוות'],
+     c:1, b:false,
+     exp:'לפי פרק ה׳, הנבואה היא לא "בחירה אלוהית שרירותית" — היא תוצאת מאמץ שכלי ומוסרי של האדם.',
+     hint:'💡 הנבואה לפי הרמב״ם — מתנה אלוהית או הישג אנושי?'},
+    {q:'מה הכוונה בכך שהרמב״ם רואה ב"אכילה, שתייה ושינה" ענייניים מוסריים?',
+     o:['שאסור לאכול בשר','שיש לצום כמה שיותר','שגם הפעולות הבסיסיות ביותר צריכות להיות מכוונות לתכלית','שבריאות הגוף חשובה יותר מבריאות הנפש'],
+     c:2, b:false,
+     exp:'לפי פרק ה׳, גם אכילה "מוסרית" = אכילה שנועדה לשמור על בריאות כדי לחשוב. לא כי אוכל טעים.',
+     hint:'💡 האם אכילה יכולה להיות מוסרית לפי הרמב״ם?'},
+    {q:'כיצד פרק ה׳ מחבר בין הפרקים שלפניו לפרקים שאחריו?',
+     o:['הוא פרק עצמאי ואינו קשור לשאר','הוא מסכם את פרקים א-ד ומצביע על תכלית כל תיקון המידות — ידיעת האל','הוא עוסק רק בנבואה ולכן קשור לפרק ז׳ בלבד','הוא מחדש עמדה שסותרת את פרקים א-ד'],
+     c:1, b:true,
+     exp:'פרקים א-ד לימדו מה הנפש, מהן מידותיה, מה מחלותיה, וכיצד לרפא אותה. פרק ה׳ שואל: לשם מה? לשם ידיעת האל. פרקים ו-ח מפרטים את הדרגות הגבוהות: מי הנביא, מה דרגתו, ואיך הבחירה החופשית מאפשרת את כל זה.',
+     hint:'💡 פרקים א-ד לימדו מה הנפש ואיך לרפאה. פרק ה׳ שואל: לשם מה?'}
+  ]
+},
+{
+  name:'זירת הוויכוח', chapter:'פרק ו׳ — המעולה וכובש יצרו', symbol:'⚔️',
+  motivation:'לנצח את עצמך — גדול ממי שכובש עיר שלמה',
+  ach:['מנצח הזירה','לוחם אמיץ','מתאמן'],
+  questions:[
+    {q:'מיהו "המעולה" לפי הרמב״ם?',
+     o:['מי שמתאמץ מאוד ומנצח את יצרו','מי שעושה טוב מתוך השתוקקות פנימית, ללא מאמץ','מי שקיים את כל המצוות','מי שלא עבר מעולם על איסור'],
+     c:1, b:false,
+     exp:'המעולה — ה"חסיד" — עושה טוב כי זה טבעי לו. אין בו ויכוח פנימי. הוא כבר תיקן את נפשו.',
+     hint:'💡 מי לא צריך להתאמץ — כי הטוב כבר טבעי לו לגמרי?'},
+    {q:'מיהו "כובש יצרו"?',
+     o:['מי שאין לו כלל יצר הרע','מי שרוצה לעשות רע אך עוצר את עצמו ועושה טוב','מי שבורח מן הנסיון','מי שפורש לבדידות'],
+     c:1, b:false,
+     exp:'כובש יצרו עדיין מרגיש את הפיתוי — אך ניצח אותו. זה מאמץ מודע.',
+     hint:'💡 מי מרגיש פיתוי אך מצליח לעצור את עצמו?'},
+    {q:'מה דעת הפילוסופים (אריסטו) — מי עדיף?',
+     o:['כובש יצרו — כי האמץ מעיד על מוסריות','המעולה — כי אין בו ויכוח פנימי כלל','שניהם שווים','תלוי בנסיבות'],
+     c:1, b:false,
+     exp:'אריסטו העדיף את ה"מתמיד" (המעולה) — מי שמוסריותו הפכה לטבע שני. אדם שאינו מתלבט כי תיקן את עצמו.',
+     hint:'💡 אריסטו מעדיף את מי שמוסריותו הפכה לטבע שני'},
+    {q:'מה דעת חז״ל — מי עדיף?',
+     o:['המעולה — כמו הפילוסופים','כובש יצרו — כי "לפום צערא אגרא"','שניהם שווים','תלוי בגיל האדם'],
+     c:1, b:false,
+     exp:'חז״ל אמרו "לפום צערא אגרא" — לפי הכאב כך השכר. מי שמתגבר על פיתוי קשה — מגיע לו יותר.',
+     hint:'💡 "לפום צערא אגרא" — השכר לפי...?'},
+    {q:'כיצד הרמב״ם יישב את הסתירה בין הפילוסופים לחז״ל?',
+     o:['הכריע לטובת חז״ל','הכריע לטובת הפילוסופים','חילק לפי סוגי מצוות: במצוות שכליות — המעולה, במצוות שמעיות — כובש יצרו','אמר שאין סתירה כלל'],
+     c:2, b:false,
+     exp:'מצוות שכליות (לא תרצח, לא תגנוב) — ראוי שהאדם לא ירצה כלל לעבור עליהן (= המעולה). מצוות שמעיות (לא לאכול חזיר) — ייתכן שיחשוק ויכבוש = כובש יצרו.',
+     hint:'💡 הרמב״ם לא בוחר צד — הוא מחלק את הנושא ל-2 סוגים'},
+    {q:'מהן "מצוות שכליות"?',
+     o:['מצוות שרק חכמים מבינים','מצוות שניתן להבין את טעמן בשכל — כמו "לא תרצח"','מצוות שקשה לקיים','מצוות שנאמרו בסיני בלבד'],
+     c:1, b:false,
+     exp:'מצוות שכליות = טעמן מובן בשכל. מצוות שמעיות = קיבלנו אותן מהתורה בלי שהשכל לבדו היה מחייב אותן.',
+     hint:'💡 "לא תרצח" — האם צריך לימוד מיוחד כדי להבין למה זה אסור?'},
+    {q:'אריסטו אמר: "האידיאל הוא מי שמוסריותו הפכה לטבע שני". חז״ל אמרו: "לפום צערא אגרא". איך הרמב״ם מתמודד עם הסתירה הזו באופן שמכבד את שניהם?',
+     o:['הרמב״ם אומר שחז״ל פשוט טעו','הרמב״ם אומר שאריסטו דיבר על מוסר בלתי דתי','הרמב״ם מחלק לפי סוג המצווה: מוסר אוניברסלי = עדיף המעולה; מצוות ייחודיות = כובש יצרו מקבל שכר רב','הרמב״ם אומר שזה תלוי בגיל האדם ובסביבתו'],
+     c:2, b:true,
+     exp:'זהו אחד הפתרונות הגאוניים של הרמב״ם. הוא לא מכריע — הוא מחלק. לכל סוג מצווה יש אידיאל אחר. ויישוב הסתירה הזה מלמד גם עיקרון כללי: לפעמים שתי תפיסות "מנוגדות" נכונות בתחומים שונים.',
+     hint:'💡 האם שתי תפיסות שנראות מנוגדות יכולות שתיהן להיות נכונות?'}
+  ]
+},
+{
+  name:'מגדל המחיצות', chapter:'פרק ז׳ — המחיצות והנבואה', symbol:'🗼',
+  motivation:'כל מחיצה שתסיר — קרוב יותר אתה אל האמת',
+  ach:['מסיר כל מחיצה','פורץ דרך','עולה המגדל'],
+  questions:[
+    {q:'מה הן "המחיצות" במשל הרמב״ם בפרק ז׳?',
+     o:['חומות ממשיות בין הנביא לאל','מגרעות אופי ושכל שמפרידות בין האדם לאל','ציוויים שהאל מטיל על הנביאים','ספרים שמסתירים חוכמה'],
+     c:1, b:false,
+     exp:'מגרעות האופי (כמו כעס, גאווה) ומגרעות שכליות — הן המחיצות. ככל שהאדם מתקן את עצמו, כך מחיצות פחות.',
+     hint:'💡 מה עומד בין האדם לבין ידיעת האל?'},
+    {q:'מה "ראיית פנים" ומה "ראיית אחור" בהקשר לנבואה?',
+     o:['ראיית פנים = ראיית אנשים, ראיית אחור = ראיית עולם','ראיית פנים = ידיעה מלאה ומוחלטת של האל, ראיית אחור = ידיעה חלקית','ראיית פנים = נבואה, ראיית אחור = חלום','שתיהן ממחישות את ידיעת האל'],
+     c:1, b:false,
+     exp:'כשרואים פנים של אדם — מזהים אותו ללא ספק. כשרואים אחור — יש ספק. ידיעת האל: "ראיית פנים" = בלתי אפשרית לאדם. "ראיית אחור" = המקסימום האנושי.',
+     hint:'💡 כשרואים מישהו מאחור — האם הזיהוי מוחלט?'},
+    {q:'מה השיג משה רבנו לפי הרמב״ם?',
+     o:['ראיית פנים — ידיעה מלאה של האל','ראיית אחור — הדרגה הגבוהה ביותר האפשרית לאדם','לא השיג שום דבר מיוחד לעומת שאר הנביאים','השיג ידיעה חלקית בלבד בגלל חטאיו'],
+     c:1, b:false,
+     exp:'משה הגיע לשלמות מוחלטת — אפס מחיצות. אך עדיין נותרה מחיצה אחרונה: השכל האנושי שאינו נבדל. לכן: ראיית אחור — הגבוה ביותר שאדם יכול.',
+     hint:'💡 משה ביקש "הראני נא את כבודך" — קיבל הכל? או חלקי?'},
+    {q:'מהי "הנבואה" לפי הרמב״ם — בניגוד לתפיסה המקראית המקובלת?',
+     o:['אל בוחר שרירותית את מי לגלות אליו','תוצאה של מאמץ שכלי ומוסרי — אדם שמגיע לשלמות מסוימת יזכה לנבואה','תופעה ניסית חד-פעמית','רק לשבטי ישראל מגיעה נבואה'],
+     c:1, b:false,
+     exp:'הרמב״ם מהפך את תפיסת הנבואה — זה לא "אל בוחר", זה "אדם משיג". הנבואה היא פרי מאמץ אנושי.',
+     hint:'💡 לפי הרמב״ם, האל בוחר בנביאים — נכון או לא?'},
+    {q:'מה מונע לחלוטין את הנבואה לפי הרמב״ם?',
+     o:['גיל מבוגר','כעס וצער','עוני','חוסר לימוד'],
+     c:1, b:false,
+     exp:'"כל הכועס — אם נביא הוא, נבואתו מסתלקת ממנו". הרמב״ם מביא ראיה מאלישע שנבואתו עזבה בשעת כעסו.',
+     hint:'💡 אלישע כעס — מה עשתה הנבואה?'},
+    {q:'מה משמעות המשפט "שכל תקוע בחומר"?',
+     o:['השכל נמצא במוח הפיזי','האדם הוא שכל שכלוא בגוף חומרי — ולכן לעולם לא יוכל להשיג את האל לגמרי','האדם חלש בגלל גופו','הנשמה נלכדת בגוף כעונש'],
+     c:1, b:true,
+     exp:'"שכל תקוע בחומר" מול "שכל נבדל" (= האל). הפער בין אדם לאל הוא פער מהותי — לא רק ידע. משה עצמו לא יכל לגשר על הפער הזה לגמרי.',
+     hint:'💡 "שכל תקוע ב___" — מה ההבדל בין האדם לאל?'}
+  ]
+},
+{
+  name:'צומת הבחירה', chapter:'פרק ח׳ — חופש הרצון', symbol:'🔱',
+  motivation:'החופש שלך הוא הדבר הגדול ביותר שניתן לך',
+  ach:['הבוחר החופשי','בעל הרצון','מגלה החופש'],
+  questions:[
+    {q:'כיצד אדם נולד לפי הרמב״ם?',
+     o:['עם תכונות רעות שצריך להתגבר עליהן','עם תכונות טובות שצריך לשמר','"לוח חלק" — ללא מעלות ומגרעות קבועות','עם גורל שנקבע מראש'],
+     c:2, b:false,
+     exp:'הרמב״ם אומר שאי-אפשר שאדם ייוולד מטבעו עם מעלה או מגרעה. הוא נולד עם נטיות — אך לא עם תכונות קבועות.',
+     hint:'💡 "לוח חלק" — האם פירושו ריק לגמרי, בלי שום נטיות?'},
+    {q:'מה ההבדל בין "נטייה" ל"תכונה" לפי פרק ח׳?',
+     o:['אין הבדל — הם מילים נרדפות','נטייה = קל יותר לאדם להגיע לתכונה מסוימת, אך הוא עדיין חופשי לבחור','נטייה = קובעת לחלוטין מי יהיה האדם','נטייה קיימת רק אצל ילדים'],
+     c:1, b:false,
+     exp:'אדם שנולד עם נטייה לאומץ — ישיג גבורה בקלות יותר. אך אדם פחדן יכול גם הוא להפוך לגיבור — רק יצטרך להשקיע יותר.',
+     hint:'💡 נטייה מקלה — אך האם היא קובעת את הגורל?'},
+    {q:'מה הרמב״ם אומר על "בעלי משפטי הכוכבים" (אסטרולוגים)?',
+     o:['הם צודקים — הכוכבים קובעים גורל','הם טועים — הכוכבים משפיעים על הגוף אך לא על הרצון החופשי','יש להם אמת חלקית','הוא אינו מתייחס אליהם'],
+     c:1, b:false,
+     exp:'הרמב״ם יוצא נגד אסטרולוגיה. הכוכבים עשויים להשפיע על מזג הגוף (כמו אקלים) — אך לא על הרצון. האדם תמיד חופשי לבחור.',
+     hint:'💡 הכוכבים יכולים להשפיע על מזג הגוף — אבל לא על...'},
+    {q:'מה פירוש "הכל בידי שמיים חוץ מיראת שמיים"?',
+     o:['האל שולט בכל דבר','גנטיקה וחוקי טבע — בידי האל, אך הכרעות ובחירות מסורות בידי האדם','רק חכמים יכולים לבחור בחופש','כל המצוות נקבעו מראש'],
+     c:1, b:false,
+     exp:'"יראת שמיים" = הכרעות ובחירות מוסריות. אלו בידי האדם בלבד. גנטיקה, חוקי טבע, נסיבות חיים — אלו אינם בשליטת האדם.',
+     hint:'💡 "יראת שמיים" = מה שנמצא בידי האדם לבד'},
+    {q:'מה המסקנה המוסרית המשתמעת מכח הבחירה?',
+     o:['מאחר שהאדם חופשי — אין לו אחריות','מאחר שהאדם חופשי — ניתן לצוות עליו, להעניש אותו ולתגמל אותו','מאחר שהאדם חופשי — הוא תמיד צודק','מאחר שהאדם חופשי — אין ערך למצוות'],
+     c:1, b:false,
+     exp:'חופש הרצון הוא התנאי לאחריות מוסרית. ללא חופש — אין פשר לשכר ועונש, לציווי ולאיסור.',
+     hint:'💡 ללא חופש בחירה — האם יש טעם לשכר ועונש?'},
+    {q:'כיצד הרמב״ם מבסס את חופש הבחירה מהמקרא?',
+     o:['מ"ויאמר אלוהים יהי אור"','מ"הן האדם היה כאחד ממנו לדעת טוב ורע" — מין האדם ייחודי ביכולתו לדעת ולבחור','מ"ובחרת בחיים"','מ"לא תרצח"'],
+     c:1, b:false,
+     exp:'פסוק בראשית ג׳, כב — "הן האדם היה כאחד ממנו לדעת טוב ורע" — מלמד שרק האדם (ולא בעלי חיים אחרים) יודע טוב ורע ובוחר ביניהם.',
+     hint:'💡 "הן האדם היה כאחד ממנו לדעת..." — מה ייחודי באדם לעומת כל בעלי החיים?'},
+    {q:'"כיצד מחבר פרק ח׳ את כל שמונת הפרקים לכדי תמונה שלמה אחת?"',
+     o:['פרק ח׳ עצמאי ואינו קשור לפרקים הקודמים','פרק ח׳ מחזק את פרק א׳ בלבד — נפש אחת = אחריות אחת','חופש הבחירה הוא הבסיס לכל: הוא מאפשר תיקון מידות (פרקים ב-ד), שאיפה לתכלית (ה), שאיפה לנבואה (ו-ז), וקיום מוסרי אמיתי','פרק ח׳ סותר את פרק ז׳ — אם הנבואה נרכשת, אין בה חופש'],
+     c:2, b:true,
+     exp:'הרמב״ם בנה מבנה אחיד: פרק א׳ — נפש אחת = אחריות אחת. פרקים ב-ג — מה הנפש, מה מחלותיה. פרק ד׳ — כיצד מרפאים. פרק ה׳ — לשם מה. פרקים ו-ז — מהי דרגת השלמות העליונה. פרק ח׳ חותם: וכל זה אפשרי רק כי האדם חופשי לבחור. בחירה חופשית = תנאי לאחריות = תנאי לתיקון = תנאי לנבואה = תנאי לידיעת האל.',
+     hint:'💡 למה חופש הרצון הוא התנאי שבלעדיו כל שאר הפרקים לא עובדים?'}
+  ]
+}
+];
+
+/* ═══════════════════════════════════════════════
+   STATE & STORAGE
+═══════════════════════════════════════════════ */
+let progress;
+
+function loadProgress() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) {
+      const p = JSON.parse(s);
+      if (!p.clearedWorlds) p.clearedWorlds = [];
+      return p;
+    }
+  } catch(e) {}
+  return { completedWorlds:[], clearedWorlds:[], worldScores:{}, totalScore:0, wrongQuestions:{} };
+}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e) {}
+}
+
+const st = {
+  screen:'home',
+  worldIdx:0,
+  qIdx:0,
+  shuffled:[],      // shuffled question objects for current world play
+  worldScore:0,
+  wrongInWorld:[],  // indices of questions user got wrong this session
+  worldCleared:false, // true when ok to proceed to next world
+  reviewQueue:[],   // question objects for review mode
+  reviewIdx:0,
+  reviewWrongCount:0,
+  reviewWrongIdxs:[], // indices into reviewQueue that were wrong this pass
+  reviewSource:'inline'  // 'inline' | 'worldMap'
+};
+
+/* ═══════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════ */
+function shuffleOpts(q) {
+  const idx = [0,1,2,3];
+  for (let i=3; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [idx[i],idx[j]] = [idx[j],idx[i]];
+  }
+  return { ...q, o: idx.map(i=>q.o[i]), c: idx.indexOf(q.c) };
+}
+
+function getMaxScore(wIdx) { return WORLDS[wIdx].questions.length * 10; }
+
+function getTotalMax() { return WORLDS.reduce((s,w)=>s+w.questions.length*10, 0); }
+
+function getAch(wIdx, score) {
+  const max = getMaxScore(wIdx);
+  const pct = score / max;
+  const a = WORLDS[wIdx].ach;
+  if (pct >= 1) return a[0];
+  if (pct >= 0.7) return a[1];
+  return a[2];
+}
+
+function getRank(total) {
+  const max = getTotalMax();
+  const pct = total / max;
+  if (pct >= 0.9) return { emoji:'🔮', label:'נביא' };
+  if (pct >= 0.7) return { emoji:'📖', label:'חכם' };
+  if (pct >= 0.5) return { emoji:'⚔️', label:'מעולה' };
+  return { emoji:'🌱', label:'כובש יצרו' };
+}
+
+function getActiveWorldIdx() {
+  for (let i=0; i<WORLDS.length; i++) {
+    if (!progress.clearedWorlds.includes(i)) return i;
+  }
+  return -1;
+}
+
+function isWorldUnlocked(i) {
+  if (i === 0) return true;
+  return progress.clearedWorlds.includes(i-1);
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER ENGINE
+═══════════════════════════════════════════════ */
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'fade-in';
+  div.innerHTML = screens[st.screen]();
+  app.appendChild(div);
+  window.scrollTo(0,0);
+}
+
+const screens = {
+  home: renderHome,
+  worldMap: renderWorldMap,
+  worldIntro: renderWorldIntro,
+  question: renderQuestion,
+  worldComplete: renderWorldComplete,
+  review: renderReview,
+  reviewComplete: renderReviewComplete,
+  finalVictory: renderFinalVictory
+};
+
+/* ═══════════════════════════════════════════════
+   SCREEN: HOME
+═══════════════════════════════════════════════ */
+function renderHome() {
+  const hasProgress = progress.completedWorlds.length > 0;
+  const totalMax = getTotalMax();
+  return `
+  <div class="home-hero">
+    <div class="logo">⚔️</div>
+    <div class="title-xl">גיבורים לפרקים</div>
+    <div class="txt-dim" style="margin-top:6px">מסע בשמונה פרקים לרמב״ם</div>
+  </div>
+  ${hasProgress ? `
+    <div class="score-chip">
+      <span class="score-big">${progress.totalScore} / ${totalMax}</span>
+      <span class="txt-dim">ניקוד כולל</span>
+    </div>
+  ` : ''}
+  <button class="btn btn-primary" onclick="goToWorldMap()">${hasProgress ? '▶️  המשך מסע' : '🗡️  התחל מסע'}</button>
+  ${hasProgress ? `<button class="btn btn-danger" onclick="confirmReset()">🔄  התחל מחדש</button>` : ''}
+  <div class="s24"></div>
+  <div class="card text-center">
+    <div class="txt-dim" style="font-size:.85rem;line-height:1.8">
+      8 עולמות · 53 שאלות · 530 נקודות<br>
+      שמונה פרקים לרמב״ם — תרגול לבגרות
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: WORLD MAP
+═══════════════════════════════════════════════ */
+function renderWorldMap() {
+  const active = getActiveWorldIdx();
+  const allDone = active === -1;
+  let cards = WORLDS.map((w,i) => {
+    const done = progress.completedWorlds.includes(i);
+    const cleared = progress.clearedWorlds.includes(i);
+    const unlocked = isWorldUnlocked(i);
+    const isActive = i === active;
+    const score = progress.worldScores[i];
+    const max = getMaxScore(i);
+    const hasWrong = (progress.wrongQuestions[i] || []).length > 0;
+    let cls = 'world-card';
+    if (!unlocked) cls += ' locked';
+    else if (cleared) cls += ' completed clickable';
+    else if (done) cls += ' completed clickable';
+    else if (isActive) cls += ' active clickable';
+    else cls += ' clickable';
+
+    const tag = !unlocked ? '🔒' : cleared ? '✅' : done ? '⚠️' : isActive ? '▶️' : '🔒';
+    const scoreHtml = done ? `<div class="wc-score">${score}/${max} נקודות</div>` : '';
+    const revBtn = done && hasWrong && cleared
+      ? `<button class="rev-micro" onclick="event.stopPropagation();startReviewFromMap(${i})">🔁 חזרה מהירה</button>`
+      : done && !cleared
+      ? `<button class="rev-micro" onclick="event.stopPropagation();startReviewFromMap(${i})">⚠️ תקן טעויות</button>`
+      : '';
+    const onclick = done ? `onclick="handleCompletedWorld(${i})"` : isActive ? `onclick="goToWorldIntro(${i})"` : '';
+    return `
+      <div class="${cls}" ${onclick}>
+        <div class="wc-sym">${w.symbol}</div>
+        <div class="wc-body">
+          <div class="wc-name">עולם ${i+1}: ${w.name}</div>
+          <div class="wc-ch">${w.chapter}</div>
+          ${scoreHtml}
+          ${revBtn}
+        </div>
+        <div class="wc-tag">${tag}</div>
+      </div>`;
+  }).join('');
+
+  return `
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+    <button class="btn btn-secondary" style="width:auto;padding:8px 16px;margin:0;font-size:.9rem" onclick="goHome()">← בית</button>
+    <span class="title-lg" style="flex:1">🗺️ מפת המסע</span>
+    <span class="txt-dim">${progress.totalScore}/${getTotalMax()}</span>
+  </div>
+  ${cards}
+  ${allDone ? `<div class="s8"></div><button class="btn btn-primary" onclick="showFinalVictory()">🏆 ראה ניצחון סופי</button>` : ''}`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: WORLD INTRO
+═══════════════════════════════════════════════ */
+function renderWorldIntro() {
+  const w = WORLDS[st.worldIdx];
+  const qCount = w.questions.length;
+  return `
+  <div class="intro-hero">
+    <div class="intro-sym">${w.symbol}</div>
+    <div class="title-lg">${w.name}</div>
+    <div class="txt-dim" style="margin-top:4px">${w.chapter}</div>
+    <div class="intro-quote">"${w.motivation}"</div>
+  </div>
+  <div class="card text-center txt-dim" style="font-size:.88rem;line-height:1.8">
+    ${qCount} שאלות · עד ${qCount*10} נקודות<br>
+    שאלה ${qCount === 7 ? '7' : '6'} היא שאלת הבוס ⚔️
+  </div>
+  <div class="s8"></div>
+  <button class="btn btn-primary" onclick="startWorld(${st.worldIdx})">יוצאים לדרך! ⚔️</button>
+  <button class="btn btn-secondary" onclick="goToWorldMap()">← חזור למפה</button>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: QUESTION
+═══════════════════════════════════════════════ */
+function renderQuestion() {
+  const w = WORLDS[st.worldIdx];
+  const q = st.shuffled[st.qIdx];
+  const total = w.questions.length;
+  const pct = Math.round((st.qIdx / total) * 100);
+  const opts = q.o.map((opt,i) => `
+    <button class="opt" id="opt${i}" onclick="submitAnswer(${i})" type="button" aria-label="${HEB[i]}. ${opt}">
+      <span class="opt-letter">${HEB[i]}</span>
+      <span>${opt}</span>
+    </button>`).join('');
+  return `
+  <div class="world-hdr">
+    <span style="font-size:1.3rem">${w.symbol}</span>
+    <span style="font-weight:700;font-size:.95rem">${w.name}</span>
+    <span class="qcounter">שאלה ${st.qIdx+1} מתוך ${total}</span>
+  </div>
+  <div class="pbar"><div class="pbar-fill" style="width:${pct}%"></div></div>
+  ${q.b ? '<div class="boss-badge">⚔️ שאלת הבוס</div>' : ''}
+  <div class="card">
+    <p class="qtxt">${q.q}</p>
+  </div>
+  <div class="options">${opts}</div>
+  <div class="expbox" id="expbox">
+    <div class="exp-lbl">💬 הסבר:</div>
+    <p class="exp-txt">${q.exp}</p>
+    <div class="s8"></div>
+    <button class="btn btn-primary" id="continueBtn" onclick="nextQuestion()" type="button">המשך →</button>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: WORLD COMPLETE
+═══════════════════════════════════════════════ */
+function renderWorldComplete() {
+  const w = WORLDS[st.worldIdx];
+  const max = getMaxScore(st.worldIdx);
+  const ach = getAch(st.worldIdx, st.worldScore);
+  const wrong = st.wrongInWorld.length;
+  const isLast = st.worldIdx === WORLDS.length - 1;
+  const pct = Math.round((st.worldScore / max) * 100);
+  return `
+  <div class="comp-hero">
+    <div style="font-size:1.6rem;margin-bottom:8px">🎉 כל הכבוד!</div>
+    <div class="title-lg">סיימת את ${w.name}</div>
+    <div class="s16"></div>
+    <div class="score-huge">${st.worldScore} <span style="font-size:1.4rem;color:var(--txt-dim)">/ ${max}</span></div>
+    <div class="txt-dim">${pct}%</div>
+    <div class="ach-badge">🏆 ${ach}</div>
+  </div>
+  ${wrong > 0 ? `
+    <div class="wrong-notice">⚠️ טעית ב-${wrong} שאלה${wrong>1?'ות':''} בעולם הזה</div>
+    <button class="btn btn-review" onclick="startReviewInline()">🔁 חזור על מה שטעית</button>
+    <div class="card text-center" style="padding:12px;font-size:.88rem;color:var(--orange);border-color:rgba(255,152,0,.3)">⚠️ יש לתקן את כל הטעויות לפני המעבר לעולם הבא</div>
+  ` : `<div class="card text-center" style="padding:14px">✨ <strong>מושלם!</strong> ענית נכון על הכל</div>`}
+  <div class="s8"></div>
+  ${st.worldCleared ? `<button class="btn btn-primary" onclick="proceedFromWorldComplete()">${isLast ? '🏆 לסיכום הגדול' : 'לעולם הבא →'}</button>` : ''}
+  <button class="btn btn-secondary" onclick="goToWorldMap()">← חזור למפה</button>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: REVIEW
+═══════════════════════════════════════════════ */
+function renderReview() {
+  const w = WORLDS[st.worldIdx];
+  const q = st.reviewQueue[st.reviewIdx];
+  const total = st.reviewQueue.length;
+  const opts = q.o.map((opt,i) => `
+    <button class="opt" id="ropt${i}" onclick="submitReviewAnswer(${i})" type="button" aria-label="${HEB[i]}. ${opt}">
+      <span class="opt-letter">${HEB[i]}</span>
+      <span>${opt}</span>
+    </button>`).join('');
+  return `
+  <div class="rev-bar">
+    <span class="rev-title">🔁 חזרה מהירה — ${w.name}</span>
+    <span class="rev-ctr">שאלה ${st.reviewIdx+1} מתוך ${total}</span>
+  </div>
+  <div class="hint-box">${q.hint}</div>
+  <div class="card">
+    <p class="qtxt">${q.q}</p>
+  </div>
+  <div class="options">${opts}</div>
+  <div class="expbox" id="rexpbox">
+    <div class="exp-lbl">💬 הסבר:</div>
+    <p class="exp-txt">${q.exp}</p>
+    <div class="s8"></div>
+    <button class="btn btn-primary" id="rcontinueBtn" onclick="nextReviewQuestion()" type="button">המשך →</button>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: REVIEW COMPLETE
+═══════════════════════════════════════════════ */
+function renderReviewComplete() {
+  const allRight = st.reviewWrongCount === 0;
+  const isLast = st.worldIdx === WORLDS.length - 1;
+  const nextLbl = st.reviewSource === 'worldMap'
+    ? '← חזרה למפה'
+    : isLast ? '🏆 לסיכום הגדול' : 'לעולם הבא →';
+  const n = st.reviewWrongCount;
+  return `
+  <div class="comp-hero">
+    <div style="font-size:3rem">${allRight ? '🎉' : '💪'}</div>
+    <div class="title-lg" style="margin-top:8px">${allRight ? 'מעולה — עכשיו אתה שולט בחומר!' : 'כמעט שם — נסה שוב!'}</div>
+    <div class="txt-dim" style="margin-top:8px">${allRight ? 'ענית נכון על כל שאלות החזרה' : `טעית ב-${n} שאלה${n>1?'ות':''} בחזרה`}</div>
+    <div class="txt-dim" style="font-size:.82rem;margin-top:6px">ניקוד לא משתנה — חזרה היא תרגול בלבד</div>
+  </div>
+  <div class="s8"></div>
+  ${allRight
+    ? `<button class="btn btn-primary" onclick="proceedFromReviewComplete()">${nextLbl}</button>`
+    : `<button class="btn btn-review" onclick="retryReview()">🔁 נסה שוב — ${n} שאלה${n>1?'ות':''} לתיקון</button>
+       <div class="card text-center" style="padding:12px;font-size:.88rem;color:var(--orange);border-color:rgba(255,152,0,.3)">⚠️ יש לענות נכון על כל השאלות כדי לעבור לעולם הבא</div>`
+  }`;
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN: FINAL VICTORY
+═══════════════════════════════════════════════ */
+function renderFinalVictory() {
+  const rank = getRank(progress.totalScore);
+  const max = getTotalMax();
+  const pct = Math.round((progress.totalScore / max) * 100);
+  return `
+  <div class="victory-hero">
+    <div style="font-size:1.3rem;color:var(--txt-dim)">הגבור הגדול!</div>
+    <div class="title-xl" style="margin-top:4px">סיימת את כל הפרקים</div>
+    <div class="s16"></div>
+    <div class="score-huge">${progress.totalScore} <span style="font-size:1.4rem;color:var(--txt-dim)">/ ${max}</span></div>
+    <div class="txt-dim">${pct}% מהשאלות נכונות</div>
+    <div class="s8"></div>
+    <div class="rank-em">${rank.emoji}</div>
+    <div class="rank-lbl">${rank.label}</div>
+  </div>
+  <div class="s8"></div>
+  <button class="btn btn-secondary" onclick="shareScore()" type="button">📤 שתף ציון</button>
+  <button class="btn btn-secondary" onclick="goToWorldMap()" type="button">🗺️ חזור למפה</button>
+  <button class="btn btn-danger" onclick="confirmReset()" type="button">🔄 שחק שוב</button>`;
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+function goHome() { st.screen = 'home'; render(); }
+function goToWorldMap() { st.screen = 'worldMap'; render(); }
+function goToWorldIntro(i) { st.worldIdx = i; st.screen = 'worldIntro'; render(); }
+function showFinalVictory() { st.screen = 'finalVictory'; render(); }
+
+function startWorld(wIdx) {
+  st.worldIdx = wIdx;
+  st.qIdx = 0;
+  st.worldScore = 0;
+  st.wrongInWorld = [];
+  st.shuffled = WORLDS[wIdx].questions.map(shuffleOpts);
+  st.screen = 'question';
+  render();
+}
+
+function handleCompletedWorld(i) {
+  const wrong = progress.wrongQuestions[i] || [];
+  if (wrong.length > 0) {
+    startReviewFromMap(i);
+  } else {
+    showToast('ענית נכון על הכל! 🏆');
+  }
+}
+
+function startReviewInline() {
+  st.reviewSource = 'inline';
+  st.reviewQueue = st.wrongInWorld.map(qi => ({
+    ...shuffleOpts(WORLDS[st.worldIdx].questions[qi]),
+    _origIdx: qi
+  }));
+  st.reviewIdx = 0;
+  st.reviewWrongCount = 0;
+  st.reviewWrongIdxs = [];
+  st.screen = 'review';
+  render();
+}
+
+function startReviewFromMap(wIdx) {
+  st.worldIdx = wIdx;
+  st.reviewSource = 'worldMap';
+  const wrongIdxs = progress.wrongQuestions[wIdx] || [];
+  st.reviewQueue = wrongIdxs.map(qi => shuffleOpts(WORLDS[wIdx].questions[qi]));
+  st.reviewIdx = 0;
+  st.reviewWrongCount = 0;
+  st.screen = 'review';
+  render();
+}
+
+function proceedFromWorldComplete() {
+  const next = st.worldIdx + 1;
+  if (next >= WORLDS.length) showFinalVictory();
+  else goToWorldIntro(next);
+}
+
+function proceedFromReviewComplete() {
+  if (st.reviewSource === 'worldMap') { goToWorldMap(); return; }
+  const next = st.worldIdx + 1;
+  if (next >= WORLDS.length) showFinalVictory();
+  else goToWorldIntro(next);
+}
+
+function retryReview() {
+  const failedOrigIdxs = st.reviewWrongIdxs.map(i => st.reviewQueue[i]._origIdx);
+  st.reviewQueue = failedOrigIdxs.map(qi => ({
+    ...shuffleOpts(WORLDS[st.worldIdx].questions[qi]),
+    _origIdx: qi
+  }));
+  st.reviewIdx = 0;
+  st.reviewWrongCount = 0;
+  st.reviewWrongIdxs = [];
+  st.screen = 'review';
+  render();
+}
+
+/* ═══════════════════════════════════════════════
+   GAME LOGIC
+═══════════════════════════════════════════════ */
+function submitAnswer(sel) {
+  const q = st.shuffled[st.qIdx];
+  const correct = sel === q.c;
+  if (correct) st.worldScore += 10;
+  else st.wrongInWorld.push(st.qIdx);
+
+  document.querySelectorAll('.opt').forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === q.c) btn.classList.add('correct');
+    if (!correct && i === sel) btn.classList.add('wrong');
+  });
+
+  if (correct) {
+    const ov = document.createElement('div');
+    ov.className = 'correct-overlay';
+    ov.innerHTML = '<div class="co-icon">✅</div><div class="co-text">נכון!</div>';
+    document.body.appendChild(ov);
+    setTimeout(() => ov.remove(), 1500);
+  }
+
+  setTimeout(() => {
+    const exp = document.getElementById('expbox');
+    if (exp) {
+      exp.classList.add('show');
+      exp.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+  }, correct ? 600 : 0);
+}
+
+function nextQuestion() {
+  st.qIdx++;
+  const total = WORLDS[st.worldIdx].questions.length;
+  if (st.qIdx >= total) completeWorld();
+  else { st.screen = 'question'; render(); }
+}
+
+function completeWorld() {
+  const wIdx = st.worldIdx;
+  if (!progress.completedWorlds.includes(wIdx)) {
+    progress.completedWorlds.push(wIdx);
+  }
+  progress.worldScores[wIdx] = st.worldScore;
+  progress.wrongQuestions[wIdx] = st.wrongInWorld;
+  progress.totalScore = Object.values(progress.worldScores).reduce((a,b)=>a+b,0);
+  saveProgress();
+  st.worldCleared = st.wrongInWorld.length === 0;
+  if (st.worldCleared && !progress.clearedWorlds.includes(wIdx)) {
+    progress.clearedWorlds.push(wIdx);
+    saveProgress();
+  }
+  st.screen = 'worldComplete';
+  render();
+  if (st.wrongInWorld.length === 0) launchConfetti();
+}
+
+function submitReviewAnswer(sel) {
+  const q = st.reviewQueue[st.reviewIdx];
+  const correct = sel === q.c;
+  if (!correct) {
+    st.reviewWrongCount++;
+    st.reviewWrongIdxs.push(st.reviewIdx);
+  }
+
+  document.querySelectorAll('.opt').forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === q.c) btn.classList.add('correct');
+    if (!correct && i === sel) btn.classList.add('wrong');
+  });
+
+  const exp = document.getElementById('rexpbox');
+  exp.classList.add('show');
+  exp.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function nextReviewQuestion() {
+  st.reviewIdx++;
+  if (st.reviewIdx >= st.reviewQueue.length) {
+    st.worldCleared = st.reviewWrongCount === 0;
+    if (st.worldCleared && !progress.clearedWorlds.includes(st.worldIdx)) {
+      progress.clearedWorlds.push(st.worldIdx);
+      saveProgress();
+    }
+    st.screen = 'reviewComplete';
+    render();
+  } else {
+    st.screen = 'review';
+    render();
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   EFFECTS
+═══════════════════════════════════════════════ */
+function launchConfetti() {
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const colors = ['#c9a84c','#e8c96b','#4CAF50','#2196F3','#E91E63','#FF9800'];
+  const parts = Array.from({length:55}, ()=>({
+    x: Math.random()*cv.width,
+    y: Math.random()*cv.height - cv.height,
+    r: Math.random()*5+3,
+    col: colors[Math.floor(Math.random()*colors.length)],
+    vx: (Math.random()-.5)*3,
+    vy: Math.random()*3+1.5,
+    spin: Math.random()*.2-.1
+  }));
+  let f=0, max=130;
+  function draw() {
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      const alpha = Math.max(0,1-f/max);
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=p.col;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    if(++f<max) requestAnimationFrame(draw); else cv.remove();
+  }
+  draw();
+}
+
+let toastTimer;
+function showToast(msg) {
+  const old = document.querySelector('.toast');
+  if (old) old.remove();
+  clearTimeout(toastTimer);
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  toastTimer = setTimeout(()=>t.remove(), 2500);
+}
+
+function shareScore() {
+  const rank = getRank(progress.totalScore);
+  const text = `השגתי ${progress.totalScore}/${getTotalMax()} במשחק גיבורים לפרקים! 🎓 דרגה: ${rank.emoji} ${rank.label} — תרגול לשמונה פרקים לרמב״ם`;
+  if (navigator.share) {
+    navigator.share({ text }).catch(()=>{});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(()=>showToast('הועתק ללוח! 📋'));
+  } else {
+    showToast('לא ניתן לשתף בדפדפן זה');
+  }
+}
+
+function confirmReset() {
+  if (confirm('האם לאפס את כל ההתקדמות? הפעולה אינה ניתנת לביטול.')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    progress = loadProgress();
+    st.screen = 'home';
+    render();
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+progress = loadProgress();
+render();
+  </script>
+</body>
+</html>
